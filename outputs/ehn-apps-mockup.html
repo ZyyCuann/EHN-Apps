@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EHN Apps - Premium Mobile UI Mockup</title>
+  <style>
+    :root {
+      --ink: #123336;
+      --muted: #6f8587;
+      --line: #dceceb;
+      --paper: #ffffff;
+      --wash: #eef9f7;
+      --teal: #159c95;
+      --teal-2: #0b7775;
+      --teal-3: #22b8ac;
+      --aqua: #bdeee8;
+      --yellow: #f6c84c;
+      --orange: #f0a044;
+      --red: #e26b5c;
+      --shadow: 0 18px 44px rgba(12, 91, 88, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #dfecea;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+    }
+
+    .board {
+      width: min(100vw, 1920px);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 6% 8%, rgba(34, 184, 172, 0.14), transparent 26%),
+        radial-gradient(circle at 92% 90%, rgba(246, 200, 76, 0.14), transparent 28%),
+        linear-gradient(135deg, #f8fffe 0%, #eef9f7 58%, #f6fbfa 100%);
+      padding: 34px 42px 38px;
+    }
+
+    .header {
+      height: 104px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .brand {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      letter-spacing: 0;
+      background: linear-gradient(145deg, var(--teal-3), var(--teal-2));
+      box-shadow: 0 16px 30px rgba(11, 119, 117, 0.24);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: 0;
+      color: #0d5657;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 680px;
+    }
+
+    .system-pill {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(16, 94, 91, 0.08);
+      color: var(--teal-2);
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .screen-grid {
+      height: calc(100% - 104px);
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 18px;
+      align-items: end;
+    }
+
+    .phone {
+      height: 792px;
+      min-width: 0;
+      border-radius: 34px;
+      background: #092f31;
+      padding: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      height: 100%;
+      border-radius: 28px;
+      background: var(--paper);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .status {
+      height: 24px;
+      padding: 8px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .content {
+      flex: 1;
+      padding: 8px 14px 72px;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      margin: 2px 0 0;
+      font-size: 17px;
+      line-height: 1.12;
+      letter-spacing: 0;
+      color: #103f42;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--wash);
+      color: var(--teal-2);
+      border: 1px solid #dff0ef;
+    }
+
+    .hero-card {
+      border-radius: 18px;
+      padding: 15px;
+      background: linear-gradient(135deg, #16a79e, #0b7775);
+      color: white;
+      box-shadow: 0 15px 26px rgba(11, 119, 117, 0.22);
+    }
+
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .label {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.76);
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .amount {
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .mini-stat {
+      min-width: 62px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      text-align: right;
+      font-size: 9px;
+      line-height: 1.2;
+      font-weight: 750;
+    }
+
+    .cta {
+      width: 100%;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 10px;
+      background: #ffffff;
+      color: var(--teal-2);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 13px 0 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .link {
+      color: var(--teal-2);
+      font-size: 9px;
+      font-weight: 850;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px;
+      box-shadow: 0 8px 18px rgba(16, 80, 77, 0.06);
+    }
+
+    .stack { display: grid; gap: 8px; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    .metric {
+      font-size: 16px;
+      font-weight: 950;
+      color: #0d5657;
+    }
+
+    .small-metric {
+      font-size: 12px;
+      font-weight: 900;
+      color: #0d5657;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      background: #e5f7f4;
+      color: var(--teal-2);
+      font-size: 8px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .badge.yellow {
+      background: #fff4cf;
+      color: #8b6400;
+    }
+
+    .badge.red {
+      background: #ffe6e2;
+      color: #ad463b;
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 99px;
+      background: #e6f1f0;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar {
+      height: 100%;
+      width: var(--w, 70%);
+      background: linear-gradient(90deg, var(--teal-3), var(--yellow));
+      border-radius: inherit;
+    }
+
+    .map {
+      height: 150px;
+      border-radius: 18px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(135deg, #cdeee9, #eaf8f5);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      position: relative;
+      border: 1px solid #d4eeeb;
+      overflow: hidden;
+    }
+
+    .road {
+      position: absolute;
+      height: 10px;
+      border-radius: 99px;
+      background: rgba(21, 156, 149, 0.22);
+      transform: rotate(-20deg);
+    }
+
+    .pin {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50% 50% 50% 0;
+      background: var(--teal-2);
+      transform: rotate(-45deg);
+      box-shadow: 0 8px 14px rgba(11, 119, 117, 0.26);
+    }
+
+    .pin::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .search {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0 10px;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 9px;
+      background: white;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow: hidden;
+      margin: 9px 0;
+    }
+
+    .chip {
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: var(--wash);
+      border: 1px solid #dcefed;
+      color: var(--teal-2);
+      font-size: 8px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin: 8px 0 11px;
+    }
+
+    .step {
+      height: 5px;
+      border-radius: 99px;
+      background: #d7ebe9;
+    }
+
+    .step.active { background: var(--teal-2); }
+
+    .qr {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 10px;
+      border: 9px solid #eef8f6;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(90deg, #0b7775 12px, transparent 12px) 12px 12px / 28px 28px,
+        linear-gradient(#0b7775 12px, transparent 12px) 12px 12px / 28px 28px,
+        white;
+    }
+
+    .form-field {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .tabs {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      padding: 7px 8px 9px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .tab {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 2px;
+      color: #86a0a1;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    .tab.active { color: var(--teal-2); }
+
+    .nav-icon {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .screen-label {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(9, 47, 49, 0.18);
+    }
+
+    .reward-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .reward {
+      min-height: 72px;
+      border-radius: 15px;
+      border: 1px solid var(--line);
+      padding: 9px;
+      background: white;
+    }
+
+    .reward .circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 6px;
+      background: #e4f8f5;
+      color: var(--teal-2);
+    }
+
+    .podium {
+      height: 126px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .place {
+      border-radius: 15px 15px 8px 8px;
+      background: linear-gradient(180deg, #e8faf7, #ccf0ea);
+      border: 1px solid #cfebe8;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 8px;
+      font-weight: 850;
+    }
+
+    .first { height: 112px; background: linear-gradient(180deg, #fff5ce, #d6f1ec); }
+    .second { height: 88px; }
+    .third { height: 72px; }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: grid;
+      place-items: center;
+      background: var(--teal-2);
+      color: white;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 8px auto 12px;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--teal-2) 0 74%, #dfeeed 74% 100%);
+    }
+
+    .ring-inner {
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: white;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 8px solid #f3fbfa;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 9px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      font-size: 9px;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #dff6f2;
+      border: 5px solid var(--teal-2);
+    }
+
+    .supplier-card {
+      border-radius: 20px;
+      padding: 14px;
+      background: linear-gradient(145deg, #0b7775, #159c95);
+      color: white;
+      box-shadow: 0 16px 28px rgba(11, 119, 117, 0.2);
+    }
+
+    .supplier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .supplier-box {
+      padding: 9px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .mini-chart {
+      height: 74px;
+      display: flex;
+      align-items: end;
+      gap: 8px;
+      padding: 8px 4px 2px;
+    }
+
+    .bar-col {
+      flex: 1;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, var(--teal-3), var(--teal-2));
+      height: var(--h);
+    }
+
+    .capacity {
+      width: 44px;
+      height: 8px;
+      border-radius: 99px;
+      background: #e8f2f1;
+      overflow: hidden;
+    }
+
+    .capacity span {
+      display: block;
+      height: 100%;
+      width: var(--c);
+      background: var(--teal-3);
+      border-radius: inherit;
+    }
+
+    .capacity.warn span { background: var(--yellow); }
+    .capacity.full span { background: var(--red); }
+
+    .ghost-btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--teal-2);
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .solid-btn {
+      border: 0;
+      background: var(--teal-2);
+      color: white;
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    svg { flex: none; }
+  </style>
+</head>
+<body>
+  <main class="board" aria-label="EHN Apps premium UI mockup board">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">EHN</div>
+        <div>
+          <h1>EHN Apps</h1>
+          <div class="subtitle">Bank Jelantah mobile experience for used cooking oil collection, instant payout, community competition, and SAF feedstock operations.</div>
+        </div>
+      </div>
+      <div class="system-pill">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7M5 14l7 7 7-7"/></svg>
+        Premium teal-green design system
+      </div>
+    </header>
+
+    <section class="screen-grid">
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar">
+              <div>
+                <p class="kicker">Bank Jelantah</p>
+                <h2>Hi, Rani</h2>
+              </div>
+              <div class="icon-btn"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-row">
+                <div>
+                  <div class="label">Total balance</div>
+                  <div class="amount">Rp128.500</div>
+                  <div class="muted" style="color:rgba(255,255,255,.78)">2.840 EHN Points</div>
+                </div>
+                <div class="mini-stat">This month<br><strong>18.5 L</strong></div>
+              </div>
+              <button class="cta">Deposit Used Oil</button>
+            </div>
+            <div class="section-title"><span>Nearby kiosks</span><span class="link">View map</span></div>
+            <div class="stack">
+              <div class="card row">
+                <div><h3>SPBU Cempaka Putih</h3><div class="muted">0.8 km • Open • Accepting Grade A-B</div></div>
+                <span class="badge">Available</span>
+              </div>
+              <div class="card row">
+                <div><h3>Pasar Rawasari</h3><div class="muted">1.4 km • Tank 78%</div></div>
+                <span class="badge yellow">Nearly Full</span>
+              </div>
+            </div>
+            <div class="section-title"><span>Reward progress</span><span class="link">2 more</span></div>
+            <div class="card">
+              <div class="row"><h3>Unlock Spin Reward</h3><span class="small-metric">3/5</span></div>
+              <div class="progress"><div class="bar" style="--w:60%"></div></div>
+            </div>
+            <div class="section-title"><span>Quick impact</span></div>
+            <div class="card row">
+              <div><div class="metric">46.2 L</div><div class="muted">collected</div></div>
+              <div><div class="metric">121 kg</div><div class="muted">CO2 avoided</div></div>
+              <div><div class="metric">SAF</div><div class="muted">feedstock</div></div>
+            </div>
+          </div>
+          <nav class="tabs">
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>Map</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>Deposit</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L2 9.5 9 9z"/></svg>Rewards</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar">
+              <div><p class="kicker">Map</p><h2>Nearby Kiosks</h2></div>
+              <div class="icon-btn"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg></div>
+            </div>
+            <div class="search"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg> Search kiosk, SPBU, market</div>
+            <div class="map">
+              <div class="road" style="width:180px;left:-20px;top:56px"></div>
+              <div class="road" style="width:140px;right:-18px;top:96px;transform:rotate(26deg)"></div>
+              <div class="pin" style="left:72px;top:46px"></div>
+              <div class="pin" style="left:132px;top:88px;background:#22b8ac"></div>
+              <div class="pin" style="left:24px;top:104px;background:#f6c84c"></div>
+            </div>
+            <div class="chips">
+              <span class="chip">Nearest</span><span class="chip">24 Hours</span><span class="chip">SPBU</span><span class="chip">Market</span><span class="chip">Available Tank</span>
+            </div>
+            <div class="stack">
+              <div class="card">
+                <div class="row"><h3>SPBU Cempaka Putih</h3><span class="badge">Open</span></div>
+                <div class="muted">SPBU • 0.8 km • Accepts clear filtered oil</div>
+                <div class="row" style="margin-top:8px"><span class="muted">Tank</span><div class="capacity"><span style="--c:42%"></span></div><span class="badge">Available</span></div>
+                <div class="row" style="margin-top:9px"><button class="ghost-btn">Navigate</button><button class="solid-btn">Reserve Drop-off</button></div>
+              </div>
+              <div class="card">
+                <div class="row"><h3>Pasar Rawasari</h3><span class="badge">Open</span></div>
+                <div class="muted">Traditional Market • 1.4 km • Grade A-B</div>
+                <div class="row" style="margin-top:8px"><span class="muted">Tank</span><div class="capacity warn"><span style="--c:78%"></span></div><span class="badge yellow">Nearly Full</span></div>
+              </div>
+              <div class="card">
+                <div class="row"><h3>Hotel Nusa Kitchen</h3><span class="badge red">Full</span></div>
+                <div class="muted">Hotel • 2.2 km • Pickup only today</div>
+              </div>
+            </div>
+          </div>
+          <nav class="tabs">
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>Map</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>Deposit</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L2 9.5 9 9z"/></svg>Rewards</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar"><div><p class="kicker">Deposit</p><h2>Scan Container QR</h2></div><div class="badge">Jeriken RNI-2048</div></div>
+            <div class="stepper"><span class="step active"></span><span class="step active"></span><span class="step active"></span><span class="step"></span></div>
+            <div class="qr"></div>
+            <div class="card" style="text-align:center;margin-bottom:10px">
+              <h3>Analyzer result ready</h3>
+              <div class="muted">Scan QR -> Analyze Quality -> Confirm Payout -> Deposit Complete</div>
+            </div>
+            <div class="hero-card" style="background:linear-gradient(135deg,#f4fffd,#e2f7f3);color:var(--ink);box-shadow:none;border:1px solid var(--line)">
+              <div class="row"><span class="muted">Volume accepted</span><span class="metric">4.8 L</span></div>
+              <div class="row"><span class="muted">Quality grade</span><span class="badge">Grade A</span></div>
+              <div class="row"><span class="muted">Price per liter</span><span class="small-metric">Rp6.500</span></div>
+              <div class="progress"><div class="bar" style="--w:92%"></div></div>
+            </div>
+            <div class="section-title"><span>Payout breakdown</span></div>
+            <div class="card stack">
+              <div class="row"><span class="muted">Base payout</span><strong>Rp31.200</strong></div>
+              <div class="row"><span class="muted">Quality bonus</span><strong>Rp2.400</strong></div>
+              <div class="row"><span class="muted">EHN Points</span><strong>+96 pts</strong></div>
+              <div class="row"><span>Total payout</span><span class="metric">Rp33.600</span></div>
+            </div>
+            <div class="card row" style="margin-top:9px;background:#f7fffd">
+              <div><h3>Deposit successful</h3><div class="muted">Paid instantly to GoPay wallet</div></div>
+              <span class="badge">Paid</span>
+            </div>
+          </div>
+          <nav class="tabs">
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>Map</div>
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>Deposit</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L2 9.5 9 9z"/></svg>Rewards</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar"><div><p class="kicker">Pickup</p><h2>Schedule Collection</h2></div><div class="icon-btn"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 17h4V5H2v12h3"/><path d="M14 8h4l4 4v5h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg></div></div>
+            <div class="hero-card">
+              <div class="label">Route-based note</div>
+              <h3 style="font-size:15px;margin-top:5px">Pickup is prioritized by area and volume</h3>
+              <div class="muted" style="color:rgba(255,255,255,.8);margin-top:5px">Free pickup starts from 18 L for household clusters or active vendors.</div>
+            </div>
+            <div class="section-title"><span>Request form</span></div>
+            <div class="stack">
+              <div class="form-field"><span>Supplier type</span><span class="badge">Warung makan</span></div>
+              <div class="form-field"><span>Estimated volume</span><span>24 L</span></div>
+              <div class="form-field"><span>Address</span><span>Jl. Cempaka Raya</span></div>
+              <div class="form-field"><span>Schedule</span><span>Sat, 08.00-10.00</span></div>
+            </div>
+            <div class="section-title"><span>Eligibility</span></div>
+            <div class="card row">
+              <div><h3>Pickup fee waived</h3><div class="muted">Volume exceeds 18 L threshold</div></div>
+              <span class="badge">Free</span>
+            </div>
+            <div class="section-title"><span>Status tracker</span></div>
+            <div class="card stack">
+              <div class="row"><span class="badge">Requested</span><span class="muted">Scheduled</span><span class="muted">Picked Up</span><span class="muted">Paid</span></div>
+              <div class="progress"><div class="bar" style="--w:30%"></div></div>
+            </div>
+            <button class="solid-btn" style="width:100%;margin-top:10px;padding:12px;font-size:11px">Confirm Pickup Request</button>
+          </div>
+          <nav class="tabs">
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>Map</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 17h4V5H2v12h3"/><path d="M14 8h4l4 4v5h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>Pickup</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L2 9.5 9 9z"/></svg>Rewards</div>
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Vendor</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar"><div><p class="kicker">Rewards</p><h2>Earn More Often</h2></div><div class="badge yellow">2.840 pts</div></div>
+            <div class="hero-card" style="background:linear-gradient(135deg,#0b7775,#22b8ac)">
+              <div class="row"><div><div class="label">Spin unlock</div><h3 style="font-size:15px;margin-top:4px">2 more deposits to unlock Spin</h3></div><span class="badge yellow">3/5</span></div>
+              <div class="progress"><div class="bar" style="--w:60%"></div></div>
+            </div>
+            <div class="section-title"><span>Reward catalog</span><span class="link">See all</span></div>
+            <div class="reward-grid">
+              <div class="reward"><div class="circle"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 22h18M7 22V8l5-5 5 5v14M9 14h6"/></svg></div><h3>Fuel voucher</h3><div class="muted">1.500 pts</div></div>
+              <div class="reward"><div class="circle"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></div><h3>E-wallet cashback</h3><div class="muted">2.000 pts</div></div>
+              <div class="reward"><div class="circle"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 8h11a4 4 0 0 1 0 8h-1"/><path d="M6 8v7a5 5 0 0 0 10 0V8"/></svg></div><h3>Coffee voucher</h3><div class="muted">750 pts</div></div>
+              <div class="reward"><div class="circle"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M4 11h16M8 17v3M16 17v3"/></svg></div><h3>Transport pass</h3><div class="muted">1.200 pts</div></div>
+            </div>
+            <div class="section-title"><span>Badge collection</span></div>
+            <div class="card">
+              <div class="chips" style="flex-wrap:wrap;overflow:visible;margin:0">
+                <span class="chip">First Deposit</span><span class="chip">Grade A Champion</span><span class="chip">10x Depositor</span><span class="chip">Community Hero</span><span class="chip">SAF Contributor</span>
+              </div>
+            </div>
+          </div>
+          <nav class="tabs">
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>Map</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>Deposit</div>
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L2 9.5 9 9z"/></svg>Rewards</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar"><div><p class="kicker">Community</p><h2>Weekly Leaderboard</h2></div><div class="badge">RT Cempaka</div></div>
+            <div class="podium">
+              <div class="place second"><div class="avatar">DN</div>2<br><span class="muted">32 L</span></div>
+              <div class="place first"><div class="avatar" style="background:#f0a044">AR</div>1<br><span class="muted">45 L</span></div>
+              <div class="place third"><div class="avatar">RN</div>3<br><span class="muted">29 L</span></div>
+            </div>
+            <div class="section-title"><span>Your rank</span><span class="link">#8 of 126</span></div>
+            <div class="card row" style="background:#f7fffd;border-color:#ccece8">
+              <div><h3>Rani W.</h3><div class="muted">18.5 L • 4 deposits • 94 quality score</div></div>
+              <span class="badge">+2.840 pts</span>
+            </div>
+            <div class="section-title"><span>Challenge</span></div>
+            <div class="hero-card">
+              <div class="label">Community target</div>
+              <h3 style="font-size:15px;margin-top:4px">RT Cempaka Green Challenge</h3>
+              <div class="row" style="margin-top:10px"><span class="muted" style="color:rgba(255,255,255,.78)">384 L / 500 L this week</span><strong>77%</strong></div>
+              <div class="progress"><div class="bar" style="--w:77%"></div></div>
+              <div class="muted" style="color:rgba(255,255,255,.78);margin-top:8px">Shared reward: public transport vouchers for top 25 contributors.</div>
+            </div>
+            <div class="section-title"><span>Rank by</span></div>
+            <div class="chips"><span class="chip">Neighborhood</span><span class="chip">Campus</span><span class="chip">Market</span><span class="chip">SPBU</span></div>
+          </div>
+          <nav class="tabs">
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>Map</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>Deposit</div>
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M9 21h6M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3a4 4 0 0 0 4 4M19 5h2a4 4 0 0 1-4 4"/></svg>Rank</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar"><div><p class="kicker">Impact</p><h2>Your SAF Impact</h2></div><div class="icon-btn"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 12c4-8 12-8 16 0-4 8-12 8-16 0z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+            <div class="ring"><div class="ring-inner"><div><div class="metric">46.2 L</div><div class="muted">used oil collected</div></div></div></div>
+            <div class="card row">
+              <div><div class="small-metric">121 kg</div><div class="muted">CO2 avoided</div></div>
+              <div><div class="small-metric">38 L</div><div class="muted">waste diverted</div></div>
+              <div><div class="small-metric">SAF</div><div class="muted">feedstock</div></div>
+            </div>
+            <div class="section-title"><span>Monthly report</span><span class="link">Share badge</span></div>
+            <div class="hero-card" style="background:linear-gradient(135deg,#e8fbf8,#ffffff);color:var(--ink);border:1px solid var(--line);box-shadow:none">
+              <div class="row"><h3>June impact badge</h3><span class="badge">Top 18%</span></div>
+              <div class="mini-chart">
+                <span class="bar-col" style="--h:36%"></span><span class="bar-col" style="--h:54%"></span><span class="bar-col" style="--h:48%"></span><span class="bar-col" style="--h:84%"></span><span class="bar-col" style="--h:68%"></span>
+              </div>
+            </div>
+            <div class="section-title"><span>Timeline</span></div>
+            <div class="card timeline">
+              <div class="timeline-item"><span class="dot"></span><span>Grade A deposit at SPBU Cempaka</span><strong>4.8 L</strong></div>
+              <div class="timeline-item"><span class="dot"></span><span>Community challenge contribution</span><strong>+12%</strong></div>
+              <div class="timeline-item"><span class="dot"></span><span>SAF supply batch credited</span><strong>Batch 06</strong></div>
+            </div>
+          </div>
+          <nav class="tabs">
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></svg>Map</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>Deposit</div>
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11z"/></svg>Impact</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+          </nav>
+        </div>
+      </article>
+
+      <article class="phone">
+        <div class="screen">
+          <div class="screen-label"></div>
+          <div class="status"><span>9:41</span><span>5G 96%</span></div>
+          <div class="content">
+            <div class="topbar"><div><p class="kicker">Smart Supply Commitment</p><h2>Supplier Dashboard</h2></div><div class="badge yellow">Tier Gold</div></div>
+            <div class="supplier-card">
+              <div class="row"><div><div class="label">Registered supplier</div><h3 style="font-size:15px;margin-top:4px">Warung Sari Rasa</h3></div><svg class="nav-icon" viewBox="0 0 24 24" style="color:white"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L2 9.5 9 9z"/></svg></div>
+              <div class="supplier-grid">
+                <div class="supplier-box"><div class="label">Committed</div><strong>120 L/mo</strong></div>
+                <div class="supplier-box"><div class="label">Actual</div><strong>86 L</strong></div>
+                <div class="supplier-box"><div class="label">Quality</div><strong>92/100</strong></div>
+                <div class="supplier-box"><div class="label">Bonus</div><strong>+8%</strong></div>
+              </div>
+            </div>
+            <div class="section-title"><span>Route-optimized pickup</span></div>
+            <div class="card">
+              <div class="row"><h3>Cluster Menteng - Route 04</h3><span class="badge">Thu</span></div>
+              <div class="muted">Scheduled pickup: 07.30-09.30 • 5 suppliers in same route</div>
+              <div class="progress"><div class="bar" style="--w:72%"></div></div>
+            </div>
+            <div class="section-title"><span>Consistency chart</span></div>
+            <div class="card">
+              <div class="mini-chart">
+                <span class="bar-col" style="--h:58%"></span><span class="bar-col" style="--h:71%"></span><span class="bar-col" style="--h:64%"></span><span class="bar-col" style="--h:82%"></span><span class="bar-col" style="--h:77%"></span><span class="bar-col" style="--h:88%"></span>
+              </div>
+              <div class="row"><span class="muted">Tiered payout based on volume consistency and quality score</span></div>
+            </div>
+          </div>
+          <nav class="tabs">
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 17h4V5H2v12h3"/><path d="M14 8h4l4 4v5h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>Pickup</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>Deposit</div>
+            <div class="tab active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-8h6v8"/></svg>Supply</div>
+            <div class="tab"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+          </nav>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
